@@ -5,6 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
+import java.math.BigDecimal;
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -36,12 +37,12 @@ public class Product {
 
     private Double mrp;
 
-    private Double sellingPrice;
+    private BigDecimal sellingPrice;
 
     @NotBlank(message = "Brand is required")
     private String brand;
 
-    private Double unitPrice;
+    private BigDecimal unitPrice;
 
     @NotNull(message = "Quantity in stock is required")
     private Integer quantityInStock;

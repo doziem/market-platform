@@ -19,8 +19,8 @@ class ProductMapperTest {
                 variant("SKU-2", "Red", "M", "100.0", "50.0", "120.0")
         ), null, null);
 
-        assertEquals(100.0, product.getSellingPrice(), 0.001);
-        assertEquals(50.0, product.getUnitPrice(), 0.001);
+        assertEquals(new BigDecimal("100.00"), product.getSellingPrice());
+        assertEquals(new BigDecimal("50.00"), product.getUnitPrice());
         assertEquals(120.0, product.getMrp(), 0.001);
         assertNull(product.getVariants().get(0).getSellingPrice());
         assertNull(product.getVariants().get(0).getCostPrice());
@@ -36,7 +36,7 @@ class ProductMapperTest {
         ), null, null);
 
         assertNull(product.getSellingPrice());
-        assertEquals(50.0, product.getUnitPrice(), 0.001);
+        assertEquals(new BigDecimal("50.00"), product.getUnitPrice());
         assertEquals(new BigDecimal("100.00"), product.getVariants().get(0).getSellingPrice());
         assertEquals(new BigDecimal("110.00"), product.getVariants().get(1).getSellingPrice());
         assertNull(product.getVariants().get(0).getCostPrice());
@@ -50,7 +50,7 @@ class ProductMapperTest {
                 variant("SKU-2", "Red", "M", "100.00", "55.00", "120.00")
         ), null, null);
 
-        assertEquals(100.0, product.getSellingPrice(), 0.001);
+        assertEquals(new BigDecimal("100.00"), product.getSellingPrice());
         assertNull(product.getUnitPrice());
         assertEquals(new BigDecimal("50.00"), product.getVariants().get(0).getCostPrice());
         assertEquals(new BigDecimal("55.00"), product.getVariants().get(1).getCostPrice());

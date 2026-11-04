@@ -38,15 +38,15 @@ public class ProductMapper {
         boolean variantSellingPrice = hasDifferentPrices(variants, ProductVariantRequest::getSellingPrice);
         boolean variantCostPrice = hasDifferentPrices(variants, ProductVariantRequest::getCostPrice);
         boolean variantMrp = hasDifferentPrices(variants, ProductVariantRequest::getMrp);
-        double sellingPrice = primaryVariant == null
-                ? dto.getSellingPrice().doubleValue()
-                : primaryVariant.getSellingPrice().doubleValue();
+        BigDecimal sellingPrice = primaryVariant == null
+                ? dto.getSellingPrice()
+                : primaryVariant.getSellingPrice();
         var costPrice = primaryVariant == null ? dto.getCostPrice() : primaryVariant.getCostPrice();
         var mrp = primaryVariant == null ? dto.getMrp() : primaryVariant.getMrp();
-        Double productUnitPrice = null;
+        BigDecimal productUnitPrice = null;
         if (!variantCostPrice) {
             if (costPrice != null) {
-                productUnitPrice = costPrice.doubleValue();
+                productUnitPrice = costPrice;
             } else if (primaryVariant == null || !variantSellingPrice) {
                 productUnitPrice = sellingPrice;
             }
@@ -128,10 +128,14 @@ public class ProductMapper {
         existingProduct.setProductName(product.getProductName() != null ? product.getProductName() : existingProduct.getProductName());
         existingProduct.setMrp(product.getMrp() != null ? product.getMrp() : existingProduct.getMrp());
         existingProduct.setBrand(product.getBrand() != null ? product.getBrand() : existingProduct.getBrand());
-        existingProduct.setSellingPrice(product.getSellingPrice() != null ? product.getSellingPrice() : existingProduct.getSellingPrice());
+        existingProduct.setSellingPrice(product.getSellingPrice() != null
+                ? BigDecimal.valueOf(product.getSellingPrice())
+                : existingProduct.getSellingPrice());
         existingProduct.setDescription(product.getDescription() != null ? product.getDescription() : existingProduct.getDescription());
         existingProduct.setSku(product.getSku() != null ? product.getSku() : existingProduct.getSku());
-        existingProduct.setUnitPrice(product.getUnitPrice() != null ? product.getUnitPrice() : existingProduct.getUnitPrice());
+        existingProduct.setUnitPrice(product.getUnitPrice() != null
+                ? BigDecimal.valueOf(product.getUnitPrice())
+                : existingProduct.getUnitPrice());
         existingProduct.setQuantityInStock(product.getQuantityInStock() != null ? product.getQuantityInStock() : existingProduct.getQuantityInStock());
         existingProduct.setReorderLevel(product.getReorderLevel() != null ? product.getReorderLevel() : existingProduct.getReorderLevel());
         existingProduct.setCategory(product.getCategory() != null ? product.getCategory() : existingProduct.getCategory());
@@ -151,8 +155,8 @@ public class ProductMapper {
                 .productName(product.getProductName())
                 .description(product.getDescription())
                 .sku(product.getSku())
-                .sellingPrice(product.getSellingPrice())
-                .unitPrice(product.getUnitPrice())
+                .sellingPrice(product.getSellingPrice() == null ? null : product.getSellingPrice().doubleValue())
+                .unitPrice(product.getUnitPrice() == null ? null : product.getUnitPrice().doubleValue())
                 .mrp(product.getMrp())
                 .quantityInStock(product.getQuantityInStock())
                 .brand(product.getBrand())
