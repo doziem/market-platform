@@ -26,8 +26,10 @@ public abstract class BaseDelivery {
 
     @NotBlank(message = "Dispatch Date is required")
     private ZonedDateTime dispatchDate;
+
     @NotBlank(message = "Delivery Date is required")
     private ZonedDateTime deliveredDate;
+
     @NotBlank(message = "Tracking number is required")
     private String trackingNumber;
 

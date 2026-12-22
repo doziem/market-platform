@@ -35,7 +35,6 @@ public class DeliveryCostMapper {
                 .otherExpenses(cost.getOtherExpenses())
                 .totalCost(cost.getTotalCost())
                 .deliveryId(cost.getDelivery().getDeliveryId())
-//                .deliveryType(cost.getDelivery().getDeliveryType().name())
                 .logisticsCompanyId(cost.getDelivery().getLogisticsCompany().getLogisticsId())
                 .build();
     }

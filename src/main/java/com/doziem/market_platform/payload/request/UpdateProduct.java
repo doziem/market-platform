@@ -1,9 +1,6 @@
 package com.doziem.market_platform.payload.request;
 
-import com.doziem.market_platform.model.Category;
-import com.doziem.market_platform.model.CentralWarehouse;
-import com.doziem.market_platform.model.StateWarehouse;
-import com.doziem.market_platform.model.Store;
+import com.doziem.market_platform.model.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -34,4 +31,5 @@ public class UpdateProduct {
 
     private Store store;
     private StateWarehouse stateWarehouse;
+    private List<ProductVariantRequest> variant;
 }

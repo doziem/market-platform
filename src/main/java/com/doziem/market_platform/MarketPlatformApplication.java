@@ -9,7 +9,7 @@ import org.springframework.retry.annotation.EnableRetry;
 import org.springframework.scheduling.annotation.EnableAsync;
 
 @SpringBootApplication
-@PropertySource("classpath:env.properties")
+@PropertySource(value = "classpath:env.properties", ignoreResourceNotFound = true)
 @EnableJpaRepositories(basePackages = "com.doziem.market_platform.repository")
 @EntityScan(basePackages = "com.doziem.market_platform.model")
 @EnableRetry

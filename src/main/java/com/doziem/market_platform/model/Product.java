@@ -55,11 +55,7 @@ public class Product {
 
     private ZonedDateTime updatedAt;
 
-    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
-    @Builder.Default
-    private List<ProductVariant> variants = new ArrayList<>();
-
-    @PrePersist
+        @PrePersist
     protected void onCreate() {
         createdAt = ZonedDateTime.now();
     }
@@ -77,6 +73,10 @@ public class Product {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "category_id", referencedColumnName = "categoryId", nullable = false)
     private Category category;
+
+    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
+    private List<ProductVariant> variants = new ArrayList<>();
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "central_warehouse_id", referencedColumnName = "centralWarehouseId")

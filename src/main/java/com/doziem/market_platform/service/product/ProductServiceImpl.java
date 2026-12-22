@@ -93,7 +93,7 @@ public class ProductServiceImpl implements ProductService {
         requireText(request.getCategoryId(), "Category is required");
 
         if (request.getImages() == null || request.getImages().size() < 4) {
-            throw new IllegalArgumentException("Product must have at least 4 images");
+            throw new CustomException("Product must have at least 4 images");
         }
         if (request.getImages().stream().anyMatch(file -> file == null || file.isEmpty())) {
             throw new CustomException("Product images cannot be empty");
@@ -147,7 +147,7 @@ public class ProductServiceImpl implements ProductService {
         }
         if ((costPrice != null && costPrice.signum() < 0)
                 || (mrp != null && mrp.signum() < 0)) {
-            throw new IllegalArgumentException(priceOwner + " cost price and MRP cannot be negative");
+            throw new CustomException(priceOwner + " cost price and MRP cannot be negative");
         }
     }
 
@@ -166,7 +166,7 @@ public class ProductServiceImpl implements ProductService {
 
     private String requireText(String value, String message) {
         if (value == null || value.isBlank()) {
-            throw new IllegalArgumentException(message);
+            throw new CustomException(message);
         }
         return value.trim();
     }
@@ -231,10 +231,14 @@ public class ProductServiceImpl implements ProductService {
         Product product = productRepository.findById(productId)
                 .orElseThrow(() -> new CustomException("Product not found"));
 
+        var variants = product.getVariants();
+
         // delete cloudinary images
         product.getImages().forEach(img -> {
             cloudinaryService.delete(img.getPublicId());
         });
+        product.removeVariant((ProductVariant) variants);
+
         productRepository.deleteById(productId);
     }
 

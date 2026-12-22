@@ -88,7 +88,7 @@ public class AuthServiceImpl implements AuthService {
         String token = jwtProvider.generateToken(auth, user.getUsername());
 
         user.setLastLogin(ZonedDateTime.now());
-        userRepository.save(user);
+        user=  userRepository.save(user);
 
         AuthResponse authResponse = new AuthResponse();
         authResponse.setToken(token);
@@ -136,7 +136,7 @@ public class AuthServiceImpl implements AuthService {
         UserDetails userDetails = customUser.loadUserByUsername(dto.getEmail());
 
         if (userDetails == null) {
-            throw new UserException("User with email " + " " + "does not exist");
+            throw new UserException("User with email " + dto.getEmail() + " " + "does not exist");
         }
 
         if (!passwordEncoder.matches(dto.getPassword(), user.getPassword())) {

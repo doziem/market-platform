@@ -11,7 +11,6 @@ public record DeliveryCostResponse(
         double otherExpenses,
         double totalCost,
         String deliveryId,
-        String deliveryType,
         String logisticsCompanyId
 ) {
 }

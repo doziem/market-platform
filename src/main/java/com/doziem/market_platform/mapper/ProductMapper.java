@@ -125,6 +125,12 @@ public class ProductMapper {
     }
 
     public static Product toUpdateEntity(Product existingProduct, UpdateProduct product) {
+        var variants = product.getVariant();
+
+        boolean variantSellingPrice = hasDifferentPrices(variants, ProductVariantRequest::getSellingPrice);
+        boolean variantCostPrice = hasDifferentPrices(variants, ProductVariantRequest::getCostPrice);
+        boolean variantMrp = hasDifferentPrices(variants, ProductVariantRequest::getMrp);
+
         existingProduct.setProductName(product.getProductName() != null ? product.getProductName() : existingProduct.getProductName());
         existingProduct.setMrp(product.getMrp() != null ? product.getMrp() : existingProduct.getMrp());
         existingProduct.setBrand(product.getBrand() != null ? product.getBrand() : existingProduct.getBrand());
@@ -142,6 +148,22 @@ public class ProductMapper {
         existingProduct.setCentralWarehouse(product.getCentralWarehouse() != null ? product.getCentralWarehouse() : existingProduct.getCentralWarehouse());
         existingProduct.setStore(product.getStore() != null ? product.getStore() : existingProduct.getStore());
         existingProduct.setStateWarehouse(product.getStateWarehouse() != null ? product.getStateWarehouse() : existingProduct.getStateWarehouse());
+
+        if (variants == null) {
+            return existingProduct;
+        }
+
+        for (var variantRequest : variants) {
+            existingProduct.addVariant(ProductVariant.builder()
+                    .sku(variantRequest.getSku().trim())
+                    .color(variantRequest.getColor().trim())
+                    .size(variantRequest.getSize().trim())
+                    .sellingPrice(variantSellingPrice ? variantRequest.getSellingPrice() : null)
+                    .costPrice(variantCostPrice ? variantRequest.getCostPrice() : null)
+                    .mrp(variantMrp ? variantRequest.getMrp() : null)
+                    .active(true)
+                    .build());
+        }
         return existingProduct;
     }
 
